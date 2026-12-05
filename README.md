@@ -6,3 +6,7 @@ Landing page da Prime Detail (@primedetailcars).
 - WhatsApp: (41) 99119-8463
 
 Site estático (HTML, CSS e JS puros), publicado com GitHub Pages a partir da branch `main`.
+
+## Publicar
+
+Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.
