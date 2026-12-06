@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prime Detail — Trocar fotos</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0A0A0C;color:#F2F0EC;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FF8F95}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.top img{height:44px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,7vw,72px);line-height:.95;margin:0 0 10px}
+h1 span{color:#E8343F}
+.lead{color:#B5B1AA;font-size:15px;line-height:1.6;margin:0 0 28px;max-width:640px}
+.card{background:#141418;border:1px solid rgba(255,255,255,.08);padding:20px}
+.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+label.t{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=password]{flex:1 1 280px;min-height:50px;padding:0 14px;border:2px solid rgba(255,255,255,.14);background:#0A0A0C;color:#fff;font:500 15px Inter,sans-serif}
+input[type=password]:focus{outline:none;border-color:#D62631}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#B5B1AA}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;cursor:pointer;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .25s,background .25s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:#D62631;color:#fff}.btn-red:hover{background:#E8343F}
+.btn-light{background:#F2F0EC;color:#0A0A0C}.btn-light:hover{background:#fff}
+.btn-ghost{background:transparent;color:#F2F0EC;border:1px solid rgba(255,255,255,.2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.help{margin-top:12px;font-size:13px;color:#8E8A84;line-height:1.6}
+.help summary{cursor:pointer;color:#C9C6C0;font-weight:600}
+.help ol{padding-left:20px;margin:10px 0 0}
+.state{font-size:13px;margin-top:10px;min-height:18px}
+.ok{color:#4ADE80}.err{color:#FF8F95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:28px}
+.slot{background:#141418;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
+.slot .ph{position:relative;aspect-ratio:4/3;background:#0d0d10;overflow:hidden}
+.slot .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .tag{position:absolute;left:10px;top:10px;padding:5px 9px;background:rgba(10,10,12,.8);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.slot .new{position:absolute;right:10px;top:10px;padding:5px 9px;background:#D62631;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:none}
+.slot.pending .new{display:block}
+.slot .body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.slot h3{margin:0;font-size:15px;font-weight:800}
+.slot p{margin:0;font-size:12px;color:#8E8A84;line-height:1.5}
+.slot .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.slot .acts .btn{flex:1}
+.slot .msg{font-size:12px;min-height:16px}
+input[type=file]{display:none}
+.lock .slot .acts .btn{pointer-events:none;opacity:.45}
+</style>
+</head>
+<body class="lock">
+<div class="wrap">
+<div class="top">
+<a href="./" aria-label="Voltar ao site"><img src="assets/img/wordmark.png" alt="Prime Detail"></a>
+<a class="btn btn-ghost" href="./" target="_blank" rel="noopener">Ver o site</a>
+</div>
+
+<h1>Trocar <span>fotos</span></h1>
+<p class="lead">Escolha a foto nova em qualquer espaço abaixo e toque em <b>Salvar</b>. A foto é otimizada automaticamente e o site se atualiza sozinho em 1 a 2 minutos. Não precisa mexer em nenhum código.</p>
+
+<div class="card cut">
+<label class="t" for="tok">Chave de acesso</label>
+<div class="row">
+<input type="password" id="tok" placeholder="Cole aqui a chave do GitHub (começa com github_pat_)" autocomplete="off">
+<button class="btn btn-red" id="enter" type="button">Entrar</button>
+</div>
+<div class="row" style="margin-top:10px">
+<label class="chk"><input type="checkbox" id="remember"> Lembrar neste aparelho</label>
+<button class="btn btn-ghost" id="logout" type="button" style="min-height:34px;padding:0 12px;display:none">Sair</button>
+</div>
+<div class="state" id="state"></div>
+<details class="help">
+<summary>Como conseguir a chave de acesso</summary>
+<ol>
+<li>Entre no GitHub e abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Configurações → Fine-grained tokens → Generate new token</a>.</li>
+<li>Dê um nome (ex.: "Fotos Prime") e escolha a validade.</li>
+<li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha o repositório <b>PRIME-</b>.</li>
+<li>Em <b>Permissions → Repository permissions → Contents</b>, escolha <b>Read and write</b>.</li>
+<li>Clique em <b>Generate token</b>, copie a chave e cole aqui.</li>
+</ol>
+<p style="margin:10px 0 0">A chave funciona como uma senha: ela só fica neste navegador e só dá acesso a este repositório. Não compartilhe com ninguém que não deva trocar as fotos.</p>
+</details>
+</div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+(function () {
+  var OWNER = 'leohamil31', REPO = 'PRIME-', BRANCH = 'main';
+  var SLOTS = [
+    { file: 'topo.webp', title: 'Foto do topo', hint: 'Imagem grande do início do site. Prefira foto horizontal com o carro à direita.', max: 2000 },
+    { file: 'servico-lavagem.webp', title: 'Serviço: Lavagem', hint: 'Foto do painel "Lavagem". Prefira vertical.', max: 1200 },
+    { file: 'servico-interior.webp', title: 'Serviço: Interior', hint: 'Foto do painel "Interior". Prefira vertical.', max: 1200 },
+    { file: 'servico-farois.webp', title: 'Serviço: Faróis', hint: 'Foto do painel "Faróis". Prefira horizontal e larga.', max: 1400 },
+    { file: 'galeria-1.webp', title: 'Trabalhos: foto 1', hint: 'Galeria "Direto do nosso dia". Prefira vertical.', max: 1000 },
+    { file: 'galeria-2.webp', title: 'Trabalhos: foto 2', hint: 'Galeria "Direto do nosso dia". Prefira vertical.', max: 1000 },
+    { file: 'galeria-3.webp', title: 'Trabalhos: foto 3', hint: 'Galeria "Direto do nosso dia". Prefira vertical.', max: 1000 },
+    { file: 'galeria-4.webp', title: 'Trabalhos: foto 4', hint: 'Galeria "Direto do nosso dia". Prefira vertical.', max: 1000 }
+  ];
+  var token = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = $('state');
+  function say(el, txt, cls) { el.textContent = txt; el.className = (el.className.split(' ')[0] === 'msg' ? 'msg ' : 'state ') + (cls || ''); }
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {});
+    return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path, opts);
+  }
+
+  // build slots
+  var grid = $('grid');
+  SLOTS.forEach(function (s, i) {
+    var el = document.createElement('div');
+    el.className = 'slot cut';
+    el.innerHTML =
+      '<div class="ph"><img alt=""><span class="tag"></span><span class="new">Nova</span></div>' +
+      '<div class="body"><h3></h3><p></p>' +
+      '<div class="acts"><label class="btn btn-light" tabindex="0">Escolher foto<input type="file" accept="image/*"></label>' +
+      '<button class="btn btn-red" type="button" disabled>Salvar</button></div>' +
+      '<div class="msg"></div></div>';
+    el.querySelector('img').src = 'assets/fotos/' + s.file + '?t=' + Date.now();
+    el.querySelector('img').alt = s.title;
+    el.querySelector('.tag').textContent = String(i + 1).padStart(2, '0');
+    el.querySelector('h3').textContent = s.title;
+    el.querySelector('p').textContent = s.hint;
+    var input = el.querySelector('input'), save = el.querySelector('.btn-red'), msg = el.querySelector('.msg'), img = el.querySelector('img');
+    var blob = null;
+    el.querySelector('label').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0]; if (!f) return;
+      say(msg, 'Preparando a foto…');
+      toWebp(f, s.max).then(function (b) {
+        blob = b; img.src = URL.createObjectURL(b); el.classList.add('pending'); save.disabled = false;
+        say(msg, 'Prévia pronta (' + Math.round(b.size / 1024) + ' KB). Toque em Salvar.');
+      }).catch(function () { say(msg, 'Não consegui abrir essa imagem. Tente outra (JPG ou PNG).', 'err'); });
+    });
+    save.addEventListener('click', function () {
+      if (!blob) return;
+      save.disabled = true; say(msg, 'Salvando…');
+      var path = '/contents/assets/fotos/' + s.file;
+      api(path + '?ref=' + BRANCH).then(function (r) { return r.ok ? r.json() : null; }).then(function (cur) {
+        return b64(blob).then(function (content) {
+          return api(path, { method: 'PUT', body: JSON.stringify({ message: 'Troca de foto: ' + s.title, content: content, branch: BRANCH, sha: cur && cur.sha }) });
+        });
+      }).then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j && j.message || ('Erro ' + r.status)); });
+        el.classList.remove('pending'); blob = null;
+        say(msg, 'Salvo! O site atualiza em 1 a 2 minutos.', 'ok');
+      }).catch(function (e) {
+        save.disabled = false;
+        say(msg, 'Não foi possível salvar: ' + e.message + '. Confira a chave de acesso.', 'err');
+      });
+    });
+    grid.appendChild(el);
+  });
+
+  function toWebp(file, max) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var sc = Math.min(1, max / im.naturalWidth), w = Math.round(im.naturalWidth * sc), h = Math.round(im.naturalHeight * sc);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        c.toBlob(function (b) { URL.revokeObjectURL(url); b ? res(b) : rej(); }, 'image/webp', 0.84);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(); };
+      im.src = url;
+    });
+  }
+  function b64(blob) {
+    return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.readAsDataURL(blob); });
+  }
+
+  // login
+  function enter(t, quiet) {
+    token = t.trim(); if (!token) { say(state, 'Cole a chave de acesso.', 'err'); return; }
+    say(state, 'Verificando…');
+    api('').then(function (r) {
+      if (!r.ok) throw new Error();
+      return r.json();
+    }).then(function (j) {
+      if (!j.permissions || !j.permissions.push) throw new Error('perm');
+      document.body.classList.remove('lock');
+      $('logout').style.display = '';
+      try { if ($('remember').checked) localStorage.setItem('pd-admin-token', token); } catch (e) {}
+      say(state, 'Acesso liberado. Agora é só trocar as fotos.', 'ok');
+    }).catch(function (e) {
+      token = '';
+      say(state, e && e.message === 'perm' ? 'Essa chave não tem permissão para alterar o repositório. Marque "Contents: Read and write".' : 'Chave inválida ou expirada.', 'err');
+    });
+  }
+  $('enter').addEventListener('click', function () { enter($('tok').value); });
+  $('tok').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter($('tok').value); });
+  $('logout').addEventListener('click', function () {
+    token = ''; try { localStorage.removeItem('pd-admin-token'); } catch (e) {}
+    $('tok').value = ''; document.body.classList.add('lock'); $('logout').style.display = 'none'; say(state, 'Você saiu.');
+  });
+  try { var saved = localStorage.getItem('pd-admin-token'); if (saved) { $('remember').checked = true; $('tok').value = saved; enter(saved, true); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
