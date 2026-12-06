@@ -2,7 +2,7 @@
   var intro = document.getElementById('intro');
   var t;
   function end() { clearTimeout(t); document.body.classList.remove('lock'); if (intro) intro.classList.add('gone'); }
-  t = setTimeout(end, 3500);
+  t = setTimeout(end, 3200);
   var skip = document.getElementById('skip'); if (skip) skip.addEventListener('click', end);
 
   var state = { svc: 'Lavagem detalhada', car: 'Hatch' };
