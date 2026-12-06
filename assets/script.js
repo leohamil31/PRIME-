@@ -2,9 +2,7 @@
   var intro = document.getElementById('intro');
   var t;
   function end() { clearTimeout(t); document.body.classList.remove('lock'); if (intro) intro.classList.add('gone'); }
-  var seen = false;
-  try { seen = sessionStorage.getItem('pd-intro') === '1'; sessionStorage.setItem('pd-intro', '1'); } catch (e) {}
-  if (seen) end(); else t = setTimeout(end, 3000);
+  t = setTimeout(end, 3000);
   var skip = document.getElementById('skip'); if (skip) skip.addEventListener('click', end);
 
   var ORDER = [];
