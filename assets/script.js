@@ -2,7 +2,9 @@
   var intro = document.getElementById('intro');
   var t;
   function end() { clearTimeout(t); document.body.classList.remove('lock'); if (intro) intro.classList.add('gone'); }
-  t = setTimeout(end, 3200);
+  var seen = false;
+  try { seen = sessionStorage.getItem('pd-intro') === '1'; sessionStorage.setItem('pd-intro', '1'); } catch (e) {}
+  if (seen) end(); else t = setTimeout(end, 2300);
   var skip = document.getElementById('skip'); if (skip) skip.addEventListener('click', end);
 
   var state = { svc: 'Lavagem detalhada', car: 'Hatch' };
@@ -13,6 +15,9 @@
       (nome ? ' Meu nome é ' + nome + '.' : '') + (bairro ? ' Local: ' + bairro + '.' : '');
     document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/5541991198463?text=' + encodeURIComponent(msg); });
     var r = document.getElementById('resumo'); if (r) r.textContent = state.svc + ' · ' + state.car + ' · resposta rápida pelo WhatsApp';
+    var done = 2 + (nome ? 1 : 0) + (bairro ? 1 : 0);
+    var bar = document.getElementById('progbar'); if (bar) bar.style.width = (done * 25) + '%';
+    var pl = document.getElementById('proglabel'); if (pl) pl.textContent = done === 4 ? 'Pronto para enviar' : done + ' de 4 · quase lá';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-chip]'); if (!b) return;
@@ -24,6 +29,19 @@
   });
   ['f-nome', 'f-bairro'].forEach(function (id) { var f = document.getElementById(id); if (f) f.addEventListener('input', update); });
   update();
+
+  var send = document.getElementById('sendb');
+  if (send) send.addEventListener('click', function () {
+    var lab = send.querySelector('[data-sendlabel]');
+    send.classList.add('done'); if (lab) lab.textContent = 'Abrindo o WhatsApp…';
+    setTimeout(function () { send.classList.remove('done'); if (lab) lab.textContent = 'Enviar pelo WhatsApp'; }, 3200);
+  });
+  var copy = document.getElementById('copyb');
+  if (copy) copy.addEventListener('click', function () {
+    try { navigator.clipboard.writeText('41991198463').catch(function () {}); } catch (e) {}
+    copy.classList.add('done'); copy.textContent = 'Copiado ✓';
+    setTimeout(function () { copy.classList.remove('done'); copy.textContent = 'Copiar'; }, 2000);
+  });
 
   if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('rvjs');
