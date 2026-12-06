@@ -7,9 +7,8 @@
   if (seen) end(); else t = setTimeout(end, 2500);
   var skip = document.getElementById('skip'); if (skip) skip.addEventListener('click', end);
 
-  var IMG = {};
-  document.querySelectorAll('[data-opt]').forEach(function (b) { var i = b.querySelector('img'); IMG[b.getAttribute('data-opt')] = i ? i.getAttribute('src') : ''; });
-  var ORDER = Object.keys(IMG);
+  var ORDER = [];
+  document.querySelectorAll('[data-opt]').forEach(function (b) { ORDER.push(b.getAttribute('data-opt')); });
   var state = { svcs: ['Lavagem detalhada'], car: 'Hatch' };
 
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -21,8 +20,8 @@
     if (slots) {
       var html = '';
       for (var i = 0; i < 3; i++) {
-        if (chosen[i]) html += '<div class="slot" style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 2px solid #D62631' + (animate === chosen[i] ? '' : '; animation: none') + '"><img src="' + esc(IMG[chosen[i]]) + '" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 8px; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase">' + esc(chosen[i]) + '</span></div>';
-        else html += '<div style="aspect-ratio: 3 / 4; border: 2px dashed rgba(242,240,236,.22); display: flex; align-items: center; justify-content: center; color: rgba(242,240,236,.35); font-size: 28px; font-weight: 300">+</div>';
+        if (chosen[i]) html += '<div class="slot" style="display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; background: rgba(214,38,49,.14); border-left: 3px solid #D62631' + (animate === chosen[i] ? '' : '; animation: none') + '"><span class="disp" style="font-size: 22px; color: #E8343F">0' + (i + 1) + '</span><span style="flex: 1; font-size: 15px; font-weight: 700">' + esc(chosen[i]) + '</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8343F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></div>';
+        else html += '<div style="display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 16px; border: 1px dashed rgba(242,240,236,.22); color: rgba(242,240,236,.4); font-size: 14px; font-weight: 600"><span style="font-size: 20px; font-weight: 300">+</span>Adicionar serviço</div>';
       }
       slots.innerHTML = html;
     }
